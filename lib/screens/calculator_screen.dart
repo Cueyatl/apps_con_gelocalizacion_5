@@ -55,12 +55,17 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   void _calculateResult() {
     String expression = _input.replaceAll('X', '*').replaceAll('÷', '/');
     try {
-      /*    ShuntingYardParser s = Parser(expression);
-    ShuntingYardParser p = ShuntingYardParser();
-    Expression exp = p.parse(expression) */
-      Parser p = Parser();
+      ExpressionParser p = GrammarParser();
       Expression exp = p.parse(expression);
-    } catch (e) {}
+      var cm = ContextModel();
+      var evaluator = RealEvaluator(cm);
+      num eval = evaluator.evaluate(exp);
+
+      
+    } catch (e) {
+      _output ="ERROR de SYNTX";
+      print(_output);
+    }
   }
 
   @override
