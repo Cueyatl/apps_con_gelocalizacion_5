@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:apps_con_gelocalizacion_5/screens/calculator_screen.dart';
 void main() {
   runApp(const MainApp());
 }
@@ -12,7 +12,7 @@ void main() {
     return const MaterialApp(
       home: Scaffold(
         body: Center(
-          child: Text('Hello World!'),
+          child: CalculatorScreen(),
         ),
       ),
     );
